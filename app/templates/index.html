@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepCheck — Authenticity Wire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker__track">
+    <span>TFIDF VECTORIZATION ENGAGED</span>
+    <span>·</span>
+    <span>LOGISTIC REGRESSION · NAIVE BAYES · LINEAR SVM</span>
+    <span>·</span>
+    <span>OFFLINE INFERENCE — NO ARTICLE LEAVES YOUR MACHINE</span>
+    <span>·</span>
+    <span>TFIDF VECTORIZATION ENGAGED</span>
+    <span>·</span>
+    <span>LOGISTIC REGRESSION · NAIVE BAYES · LINEAR SVM</span>
+    <span>·</span>
+    <span>OFFLINE INFERENCE — NO ARTICLE LEAVES YOUR MACHINE</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="masthead__mark">DC</div>
+  <div class="masthead__text">
+    <h1>DeepCheck</h1>
+    <p>Authenticity Wire — submit a story, get a verdict</p>
+  </div>
+  <div class="masthead__status" id="health-status">
+    <span class="dot"></span> checking models…
+  </div>
+</header>
+
+<main class="desk">
+
+  <section class="intake">
+    <div class="intake__label">
+      <span class="eyebrow">01 — INTAKE</span>
+      <h2>Paste the article</h2>
+    </div>
+    <textarea id="article-input" placeholder="Drop in a headline, a paragraph, or a full article. The longer the better — DeepCheck reads for word patterns, not vibes."></textarea>
+    <div class="intake__bar">
+      <span id="char-count">0 characters</span>
+      <button id="submit-btn" class="transmit">
+        <span class="transmit__label">Run authenticity check</span>
+        <span class="transmit__bolt">⚡</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="verdict-zone" id="verdict-zone">
+    <div class="verdict-zone__empty" id="verdict-empty">
+      <div class="eyebrow">02 — VERDICT</div>
+      <p>Your stamped result will appear here.</p>
+    </div>
+
+    <div class="stamp-card" id="stamp-card" hidden>
+      <div class="stamp" id="stamp">
+        <span id="stamp-text">REAL</span>
+      </div>
+      <div class="confidence">
+        <div class="confidence__row">
+          <span>Confidence</span>
+          <span id="confidence-value">0%</span>
+        </div>
+        <div class="confidence__meter">
+          <div class="confidence__fill" id="confidence-fill"></div>
+        </div>
+        <p class="confidence__model">Primary model: <span id="primary-model">—</span></p>
+      </div>
+    </div>
+
+    <div class="loading" id="loading" hidden>
+      <div class="loading__spinner"></div>
+      <p>Running TF-IDF + classifiers…</p>
+    </div>
+
+    <div class="error" id="error-box" hidden></div>
+  </section>
+
+  <section class="panel-table" id="comparison-section" hidden>
+    <div class="eyebrow">03 — CROSS-CHECK</div>
+    <h2>All three classifiers, same article</h2>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Verdict</th><th>Confidence</th></tr>
+      </thead>
+      <tbody id="comparison-body"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>DeepCheck — TF-IDF + Scikit-learn fake news classifier. Demo dataset is synthetic; swap in a real labeled corpus for production accuracy.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
